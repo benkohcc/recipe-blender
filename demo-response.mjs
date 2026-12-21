@@ -1,0 +1,32 @@
+// A canned OpenUI Lang response, streamed when DEMO_MODE=1 or ?demo=1,
+// so the UI can be tried without Claude credentials. Always the same dish.
+export const DEMO_RESPONSE = `root = Stack([photo, header, tags, blendCard, flavorCard, facts, tabs, tip, remixes])
+photo = PhotoPrompt("Three crisp folded corn tortilla tacos on a plate, stuffed with shredded red-braised beef, melted white cheese and a tangle of ramen noodles, beside a small bowl of glossy red chili broth with a halved soft-boiled egg, scattered sliced scallions and cilantro.")
+header = CardHeader("Birria Ramen Tacos", "Slow-braised birria folded with chewy ramen noodles, crisped on the griddle and dunked in chili-miso consommé")
+tags = TagBlock(["Mexican", "Japanese", "Street food", "Main course"])
+blendCard = Card([InlineHeader("The blend", "What each food brings"), blendList])
+blendList = EntityList([{left: "From tacos", right: "Corn tortillas, birria-style braise, griddled crunch"}, {left: "From ramen", right: "Springy noodles, miso-tare broth, soft egg"}])
+flavorCard = Card([CardHeader("Flavor profile"), radar])
+radar = RadarChart(["Sweet", "Salty", "Sour", "Spicy", "Umami", "Richness"], [sA, sB, sF])
+sA = Series("Tacos", [3, 6, 5, 6, 5, 6])
+sB = Series("Ramen", [2, 8, 2, 3, 9, 7])
+sF = Series("Fusion", [3, 7, 4, 6, 9, 8])
+facts = EntityList([{left: "Prep time", right: "30 min"}, {left: "Cook time", right: "3 hr"}, {left: "Serves", right: "4"}, {left: "Difficulty", right: "Medium"}])
+tabs = Tabs([ingTab, methodTab])
+ingTab = TabItem("ingredients", "Ingredients", [ingTable])
+ingTable = Table([Col("Ingredient", ingNames), Col("Amount", ingAmounts)])
+ingNames = ["Beef chuck", "Guajillo chiles", "White miso", "Fresh ramen noodles", "Corn tortillas", "Oaxaca cheese", "Soft-boiled eggs", "Scallions & cilantro"]
+ingAmounts = ["1 kg", "6", "2 tbsp", "300 g", "12 small", "200 g", "2", "1 bunch"]
+methodTab = TabItem("method", "Method", [steps])
+steps = Steps([st1, st2, st3, st4, st5])
+st1 = StepsItem("Toast and blend", "Toast the chiles, soak 15 min, then blend with garlic, cumin and 2 cups of the soaking water.")
+st2 = StepsItem("Braise", "Sear the beef, cover with the chile purée and 1 L water, and simmer 2.5–3 hours until it shreds.")
+st3 = StepsItem("Make the consommé", "Skim the braising liquid and whisk in the miso. Keep it hot for dunking.")
+st4 = StepsItem("Fill", "Dip tortillas in the fat on top of the consommé, then fill with beef, a nest of cooked noodles and cheese.")
+st5 = StepsItem("Griddle and serve", "Fold and griddle until crisp. Serve with consommé, halved eggs, scallions and cilantro.")
+tip = TextCallout("info", "Chef's tip", "Toss the cooked noodles in a spoonful of the red fat before filling so they crisp instead of steam.")
+remixes = Buttons([r1, r2, r3])
+r1 = Button("Make it vegetarian", @ToAssistant("Make it vegetarian"), "secondary")
+r2 = Button("Turn up the heat", @ToAssistant("Make it much spicier"), "secondary")
+r3 = Button("Make it a snack", @ToAssistant("Turn it into a bite-sized party snack"), "secondary")
+`;
